@@ -27,6 +27,16 @@ describe('RulesStore', () => {
     expect(store.ruleForRank('king')).toEqual(DEFAULT_RULES.king);
   });
 
+  it('shows rules trimmed but keeps the typed text for editing', () => {
+    const store = TestBed.inject(RulesStore);
+    const typed = { title: 'You ', text: '\nDrink.\nTwice.\n' };
+    store.setRule('two', typed);
+
+    expect(store.ruleFor('spades_two')).toEqual({ title: 'You', text: 'Drink.\nTwice.' });
+    expect(store.ruleCards().find((entry) => entry.rank === 'two')?.rule.title).toBe('You');
+    expect(store.typedRules().two).toEqual(typed);
+  });
+
   it('reset restores every default rule', () => {
     const store = TestBed.inject(RulesStore);
     store.setRule('two', { title: 'Custom', text: 'x' });

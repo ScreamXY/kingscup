@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CardId } from '../shared/card';
 import { DEFAULT_RULES } from '../shared/rule';
+import { RulesStore } from '../stores/rules-store';
 import { Card } from './card';
 
 describe('Card', () => {
@@ -37,6 +38,24 @@ describe('Card', () => {
     expect(fixture.componentInstance.showingFace()).toBe(false);
     expect(button?.hasAttribute('aria-label')).toBe(false);
     expect(button?.textContent).toContain(DEFAULT_RULES.king.text);
+  });
+
+  it('shows no empty heading when its rule has no title', () => {
+    TestBed.inject(RulesStore).setRule('king', { title: ' ', text: 'Everyone drinks.' });
+    const el = createCard('hearts_king').nativeElement as HTMLElement;
+
+    expect(el.querySelector('.card__title')).toBeNull();
+    expect(el.querySelector('.card__text')?.textContent).toBe('Everyone drinks.');
+  });
+
+  it('still names the button when its rule is blank', async () => {
+    TestBed.inject(RulesStore).setRule('king', { title: ' ', text: '' });
+    const fixture = createCard('hearts_king');
+    fixture.componentInstance.flip();
+    await fixture.whenStable();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button');
+
+    expect(button?.getAttribute('aria-label')).toBe('King of Hearts. It has no rule.');
   });
 
   it('encodes the card id in the face classes', () => {

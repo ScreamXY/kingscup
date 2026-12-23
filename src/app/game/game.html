@@ -116,7 +116,9 @@
         } @else if (currentRule(); as rule) {
           <div class="game__decree kc-panel">
             <span class="kc-eyebrow">The decree</span>
-            <h2 class="game__decree-title">{{ rule.title }}</h2>
+            @if (rule.title) {
+              <h2 class="game__decree-title">{{ rule.title }}</h2>
+            }
             <p class="game__decree-text">{{ rule.text }}</p>
           </div>
         }

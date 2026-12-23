@@ -39,6 +39,25 @@ describe('Settings', () => {
     });
   });
 
+  it('keeps spaces at the end while the player is typing', async () => {
+    const fixture = TestBed.createComponent(Settings);
+    await fixture.whenStable();
+    const title = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
+      '[data-testid="rule-title-two"]',
+    );
+    if (!title) {
+      throw new Error('The title input is missing');
+    }
+
+    title.value = 'My ';
+    title.dispatchEvent(new Event('input'));
+    fixture.componentInstance.updateRule('two', 'text', 'Drink.');
+    await fixture.whenStable();
+
+    expect(title.value).toBe('My ');
+    expect(TestBed.inject(RulesStore).typedRules().two).toEqual({ title: 'My ', text: 'Drink.' });
+  });
+
   it('reset restores defaults and announces it via the snackbar', () => {
     const settings = TestBed.createComponent(Settings).componentInstance;
     const store = TestBed.inject(RulesStore);

@@ -17,11 +17,12 @@ export class Settings {
   private readonly rulesStore = inject(RulesStore);
   private readonly snackBar = inject(MatSnackBar);
 
-  /** One editable row per rank: its representative card and current rule. */
+  /** One editable row per rank, with its representative card. */
   public readonly rows = this.rulesStore.ruleCards;
+  public readonly typedRules = this.rulesStore.typedRules;
 
   public updateRule(rank: RuleRank, field: 'title' | 'text', value: string): void {
-    this.rulesStore.setRule(rank, { ...this.rulesStore.ruleForRank(rank), [field]: value });
+    this.rulesStore.setRule(rank, { ...this.typedRules()[rank], [field]: value });
   }
 
   public reset(): void {

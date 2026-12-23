@@ -67,6 +67,25 @@ describe('Game', () => {
     expect(game.announcement()).toBe('King of Diamonds. All four kings are out. The game is over.');
   });
 
+  it('copes with a rule that has no title', async () => {
+    const rule = { title: ' ', text: 'Everyone drinks.' };
+    TestBed.inject(RulesStore).setRule('five', rule);
+    const deck: CardId[] = ['spades_five', 'spades_two'];
+    localStorage.setItem('game', JSON.stringify({ deck, drawnCount: 1 }));
+    const fixture = TestBed.createComponent(Game);
+    fixture.componentInstance.resume();
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(fixture.componentInstance.announcement()).toBe('Five of Spades. Everyone drinks.');
+    expect(el.querySelector('.game__decree')?.textContent).toContain(rule.text);
+    expect(el.querySelector('.game__decree-title')).toBeNull();
+    // The tally still needs a label, so it falls back to the rank.
+    expect(fixture.componentInstance.stats().find((stat) => stat.rank === 'five')?.label).toBe(
+      'five',
+    );
+  });
+
   it('shows the start controls before a game is running', async () => {
     const fixture = TestBed.createComponent(Game);
     await fixture.whenStable();

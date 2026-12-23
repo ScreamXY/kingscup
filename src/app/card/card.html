@@ -10,7 +10,9 @@
     <div class="card__inner" [class.card__inner--flipped]="!showingFace()">
       <div [class]="faceClasses()"></div>
       <div class="card__back">
-        <h2 class="card__title">{{ rule().title }}</h2>
+        @if (rule().title) {
+          <h2 class="card__title">{{ rule().title }}</h2>
+        }
         <p class="card__text">{{ rule().text }}</p>
       </div>
     </div>

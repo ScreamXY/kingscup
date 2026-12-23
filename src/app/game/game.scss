@@ -161,19 +161,23 @@
   padding: 1.5rem 1.6rem;
 }
 
+// The player may write very long words in Settings, so wrap rather than overflow.
+.game__decree {
+  overflow-wrap: anywhere;
+}
+
 .game__decree-title {
   margin: 0.25rem 0 0.6rem;
   font-size: 1.5rem;
   letter-spacing: 0.12em;
-  // Match the card's decree title: authored casing, and wrap rather than
-  // overflow when a player writes a long title in Settings.
+  // Match the card's decree title: authored casing.
   text-transform: none;
-  overflow-wrap: break-word;
   color: var(--kc-gold-bright);
 }
 
 .game__decree-text {
   margin: 0;
+  white-space: pre-line;
   color: var(--kc-ink);
 }
 
@@ -253,7 +257,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   // Labels are the player-editable rule titles, so wrap rather than overflow.
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   color: var(--kc-ink-dim);
 }
 

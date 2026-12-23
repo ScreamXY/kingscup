@@ -13,7 +13,7 @@
       <div class="rules__row kc-panel" animate.enter="fade-in" [style.animation-delay.ms]="i * 40">
         <app-card [card]="entry.card" [flippable]="false" />
         <div class="rules__rule">
-          @if (entry.rule.title.trim()) {
+          @if (entry.rule.title) {
             <h3 class="rules__title">{{ entry.rule.title }}</h3>
           }
           <p class="rules__text" data-testid="rule-text">{{ entry.rule.text }}</p>

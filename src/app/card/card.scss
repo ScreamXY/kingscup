@@ -81,7 +81,10 @@ button.card {
 .card__back {
   display: flex;
   flex-direction: column;
-  padding: 20px 18px;
+  // The top padding keeps the rule clear of the fleuron.
+  padding: 42px 18px 20px;
+  // Long words the player may write in Settings must wrap.
+  overflow-wrap: break-word;
   overflow: hidden;
   transform: rotateY(180deg);
   // Hide the rule from page search and accessibility checks while the face is
@@ -125,7 +128,7 @@ button.card {
 }
 
 .card__title {
-  margin: 22px 6px 8px;
+  margin: 0 6px 8px;
   font-family: var(--kc-display);
   font-size: 1.05rem;
   font-weight: 700;
@@ -133,10 +136,8 @@ button.card {
   text-align: center;
   // Decree titles read as proper names ("Questionmaster", "King's Cup"), so
   // keep their authored casing rather than the global uppercase headings —
-  // mixed case is narrower and fits the card. break-word guards against long
-  // titles the player may write in Settings.
+  // mixed case is narrower and fits the card.
   text-transform: none;
-  overflow-wrap: break-word;
   hyphens: auto;
   color: var(--kc-gold-bright);
 }
@@ -153,6 +154,7 @@ button.card {
 .card__text {
   margin: 4px 6px 0;
   overflow: auto;
+  white-space: pre-line;
   font-family: var(--kc-body);
   font-size: 0.92rem;
   line-height: 1.45;

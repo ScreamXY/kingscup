@@ -29,7 +29,7 @@
               matInput
               #titleInput
               [attr.data-testid]="'rule-title-' + row.rank"
-              [value]="row.rule.title"
+              [value]="typedRules()[row.rank].title"
               (input)="updateRule(row.rank, 'title', titleInput.value)"
             />
           </mat-form-field>
@@ -40,7 +40,7 @@
               #textInput
               rows="4"
               [attr.data-testid]="'rule-text-' + row.rank"
-              [value]="row.rule.text"
+              [value]="typedRules()[row.rank].text"
               (input)="updateRule(row.rank, 'text', textInput.value)"
             ></textarea>
           </mat-form-field>

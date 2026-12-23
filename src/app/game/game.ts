@@ -39,16 +39,16 @@ export class Game {
       return '';
     }
     const outcome = this.store.gameEnd()
-      ? 'All four kings are out. The game is over.'
-      : `${rule.title}. ${rule.text}`;
-    return `${displayName(card)}. ${outcome}`;
+      ? ['All four kings are out. The game is over.']
+      : [rule.title, rule.text];
+    return [displayName(card), ...outcome].filter((part) => part !== '').join('. ');
   });
 
-  /** One tally row per tracked rank, labelled with its (editable) rule title. */
+  /** One tally row per tracked rank, labelled with its (editable) rule title, or the rank without one. */
   public readonly stats = computed(() =>
     TALLY_RANKS.map((rank) => ({
       rank,
-      label: this.rulesStore.ruleForRank(rank).title,
+      label: this.rulesStore.ruleForRank(rank).title || rank,
       count: this.store.counts()[rank],
     })),
   );

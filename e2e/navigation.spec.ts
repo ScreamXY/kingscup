@@ -5,6 +5,8 @@ test('redirects to home and shows the home cards', async ({ page }) => {
   await expect(page).toHaveURL(/\/home$/);
   await expect(page.getByTestId('page-title')).toHaveText('Home');
 
+  await expect(page).toHaveTitle("Home – King's Cup");
+
   const main = page.getByRole('main');
   for (const suit of ['diamonds', 'spades', 'hearts', 'clubs']) {
     await expect(main.getByTestId(`card-${suit}_king`)).toBeVisible();

@@ -64,6 +64,14 @@
   z-index: 5;
 }
 
+// Phones: smaller cards that overlap more, so the whole hand fits the screen.
+@media (max-width: 500px) {
+  .home__fan-card {
+    --card-zoom: 0.5;
+    margin-inline: -60px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home__fan-card {
     transition: none;

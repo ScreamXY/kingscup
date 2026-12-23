@@ -33,3 +33,18 @@ test('shows a friendly page for unknown routes', async ({ page }) => {
   await page.getByRole('link', { name: 'Back to the table' }).click();
   await expect(page).toHaveURL(/\/home$/);
 });
+
+for (const width of [320, 375, 501]) {
+  test(`home does not scroll sideways at ${width}px`, async ({ page }) => {
+    // The enter animation replaces the cards' rotation, so measure without it.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/home');
+    await expect(page.getByRole('main').getByTestId('card-clubs_king')).toBeVisible();
+
+    const overflow = await page
+      .locator('.shell__content')
+      .evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(overflow).toBe(0);
+  });
+}

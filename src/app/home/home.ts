@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { Card } from '../card/card';
@@ -9,7 +9,6 @@ import { CardId, SUITS } from '../shared/card';
   imports: [Card, MatButtonModule, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
   /** One king per suit, fanned out as the hero hand. */

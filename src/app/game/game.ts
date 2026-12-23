@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { Card } from '../card/card';
@@ -15,7 +15,6 @@ const TALLY_RANKS: readonly PipRank[] = ['king', 'five', 'seven', 'eight', 'ten'
   imports: [Card, MatButtonModule, MatProgressBarModule],
   templateUrl: './game.html',
   styleUrl: './game.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Game {
   public readonly store = inject(GameStore);

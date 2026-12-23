@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   computed,
@@ -23,7 +22,6 @@ import { RulesStore } from '../stores/rules-store';
   selector: 'app-card',
   templateUrl: './card.html',
   styleUrl: './card.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Card {
   private readonly rulesStore = inject(RulesStore);

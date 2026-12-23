@@ -8,8 +8,8 @@ test('starts a game and deals cards', async ({ page }) => {
   await expect(page.locator('.card').first()).toBeVisible();
   await expect(page.getByTestId('deal-card')).toBeEnabled();
 
-  // Stats start at zero for kings.
-  await expect(page.getByTestId('stat-king')).toHaveText('0 / 4');
+  // The deck is shuffled, so the first card may already be a king.
+  await expect(page.getByTestId('stat-king')).toHaveText(/^\s*[01] \/ 4\s*$/);
 
   await page.getByTestId('deal-card').click();
   await page.getByTestId('deal-card').click();

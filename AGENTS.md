@@ -2,6 +2,7 @@
 
 - Angular card game app deployed at `/kingscup/` (GitHub Pages with path routes and a `404.html` fallback). Keep the base href working.
 - Use the Node version in `.nvmrc` (via mise if needed), `npm ci`, `npx tsc -b`, `npm run lint`, `npm run format:check`, `npm test`, and `npm run build`.
+- The e2e tests start their own server on port 4200. If the port is taken, run `E2E_PORT=4300 npm run e2e`.
 - Game state and house rules are saved in `localStorage`. Check stored data with type guards before use.
 
 ## TypeScript Best Practices

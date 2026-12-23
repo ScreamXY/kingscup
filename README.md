@@ -29,8 +29,9 @@ npm run format        # Prettier (format:check only checks)
 npm run build         # production build to dist/
 ```
 
-The e2e tests in `e2e/` find elements by `data-testid`. Playwright starts the dev server, or
-reuses a running one (see `playwright.config.ts`).
+The e2e tests in `e2e/` find elements by `data-testid`. Playwright starts its own dev server on port
+4200 (see `playwright.config.ts`). If that port is taken, choose another one, for example
+`E2E_PORT=4300 npm run e2e`.
 
 ## Project structure
 

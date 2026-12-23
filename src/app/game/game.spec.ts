@@ -11,6 +11,10 @@ describe('Game', () => {
     TestBed.configureTestingModule({});
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('derives the tally rows from the tracked ranks and their rule titles', () => {
     const game = TestBed.createComponent(Game).componentInstance;
 
@@ -80,5 +84,25 @@ describe('Game', () => {
 
     expect(el.querySelector('[data-testid="deal-card"]')).not.toBeNull();
     expect(el.querySelector('[data-testid="stat-king"]')?.textContent).toContain('/ 4');
+  });
+
+  it('shows the face again when a new game starts with the same card', async () => {
+    const deck: CardId[] = ['spades_two', 'joker_black'];
+    localStorage.setItem('game', JSON.stringify({ deck, drawnCount: 2 }));
+    // Equal shuffle keys keep the deck in order, so the new game starts with the same joker.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const fixture = TestBed.createComponent(Game);
+    const card = () =>
+      (fixture.nativeElement as HTMLElement).querySelector('[data-testid="card-joker_black"]');
+
+    fixture.componentInstance.resume();
+    await fixture.whenStable();
+    card()?.dispatchEvent(new Event('click'));
+    await fixture.whenStable();
+    expect(card()?.getAttribute('aria-pressed')).toBe('true');
+
+    fixture.componentInstance.start();
+    await fixture.whenStable();
+    expect(card()?.getAttribute('aria-pressed')).toBe('false');
   });
 });

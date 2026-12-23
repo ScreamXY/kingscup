@@ -28,7 +28,11 @@
     <div class="game__table">
       <div class="game__deal-col">
         @if (store.currentCard(); as card) {
-          <app-card class="game__hero" [card]="card" />
+          <!-- Every draw gets its own card element, so a new card always starts on its face.
+               The key is in an object because Angular warns about a bare number (NG0956). -->
+          @for (draw of [{ id: store.drawnCount() }]; track draw.id) {
+            <app-card class="game__hero" [card]="card" animate.enter="deal-in" />
+          }
         }
         <div class="game__actions">
           <button

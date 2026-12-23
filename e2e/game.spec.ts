@@ -62,3 +62,35 @@ test('resume is offered after a game is in progress', async ({ page }) => {
   await page.getByTestId('resume-game').click();
   await expect(page.getByTestId('deal-card')).toBeVisible();
 });
+
+test('a new card starts on its face after the last one was flipped', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'game',
+      JSON.stringify({ deck: ['spades_two', 'hearts_three', 'clubs_four'], drawnCount: 1 }),
+    );
+  });
+  await page.goto('/game');
+  await page.getByTestId('resume-game').click();
+
+  const main = page.getByRole('main');
+  const firstCard = main.getByTestId('card-spades_two');
+  await expect(firstCard).toHaveAttribute('aria-pressed', 'false');
+  await firstCard.click();
+  await expect(firstCard).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByTestId('deal-card').click();
+
+  const nextCard = main.getByTestId('card-hearts_three');
+  await expect(nextCard).toHaveAttribute('aria-pressed', 'false');
+  await expect(nextCard).toHaveAccessibleName(/^Three of Hearts/);
+  // No flip plays: that would show the new rule before the new face.
+  const flips = await nextCard.evaluate(
+    (card) =>
+      card.getAnimations({ subtree: true }).filter((animation) => 'transitionProperty' in animation)
+        .length,
+  );
+  expect(flips).toBe(0);
+  await expect(page.getByTestId('deal-card')).toBeFocused();
+  await expect(main.getByRole('status')).toContainText('Three of Hearts. Vicke.');
+});

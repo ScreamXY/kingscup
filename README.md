@@ -44,7 +44,7 @@ The e2e tests in `e2e/` find elements by `data-testid`. Playwright starts its ow
 - `src/app/{home,game,rules,settings,impressum,page-not-found}` — the lazy-loaded pages. The
   sidenav links and the toolbar title both come from the route config (through a custom
   `TitleStrategy`), so they always match the routes.
-- `src/styles` — the card sprite sheet styles and the shared enter animation. The sprite SVG is in
+- `src/styles` — the card sprite sheet styles and the shared enter animations. The sprite SVG is in
   `src/images` (made smaller with `svgo --multipass -p 2`); the build adds a content hash to its
   file name.
 

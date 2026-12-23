@@ -35,10 +35,9 @@ export class Card {
 
   public readonly rule = computed<Rule>(() => this.rulesStore.ruleFor(this.card()));
   public readonly faceClasses = computed(() => `card__face ${this.card()}`);
+  /** Names the face. The rule side needs no label: its text is the button's name. */
   public readonly ariaLabel = computed(() =>
-    this.showingFace()
-      ? `${displayName(this.card())}. Activate to reveal its rule.`
-      : this.rule().title,
+    this.showingFace() ? `${displayName(this.card())}. Activate to reveal its rule.` : null,
   );
 
   constructor() {

@@ -81,11 +81,20 @@
   padding: 20px 18px;
   overflow: hidden;
   transform: rotateY(180deg);
+  // Hide the rule from page search and accessibility checks while the face is
+  // up, but only after the flip has finished.
+  visibility: hidden;
+  transition: visibility 0s 0.6s;
   border: 1px solid var(--kc-line-strong);
   background:
     radial-gradient(135% 80% at 50% -10%, rgba(232, 200, 115, 0.16), transparent 58%),
     linear-gradient(165deg, #173a23 0%, #0e2a1c 55%, #0a2016 100%);
   color: var(--kc-ink);
+}
+
+.card__inner--flipped .card__back {
+  visibility: visible;
+  transition: none;
 }
 
 // Inset gold frame line for a printed-card-back feel.
@@ -101,6 +110,8 @@
 // A small gilded fleuron crowning the decree.
 .card__back::after {
   content: '❧';
+  // The empty text after the slash keeps it out of the button's spoken name.
+  content: '❧' / '';
   position: absolute;
   top: 14px;
   left: 50%;
@@ -149,7 +160,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .card__inner {
+  .card__inner,
+  .card__back {
     transition: none;
   }
 

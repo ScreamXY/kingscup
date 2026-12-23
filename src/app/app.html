@@ -2,6 +2,8 @@
   <mat-sidenav
     #drawer
     class="shell__sidenav"
+    role="complementary"
+    aria-label="Sidebar"
     [mode]="isHandset() ? 'over' : 'side'"
     [opened]="!isHandset()"
   >
@@ -37,7 +39,7 @@
   </mat-sidenav>
 
   <mat-sidenav-content class="shell__content">
-    <mat-toolbar class="shell__toolbar">
+    <mat-toolbar class="shell__toolbar" role="banner">
       @if (isHandset()) {
         <button mat-icon-button (click)="drawer.toggle()" aria-label="Toggle navigation menu">
           <svg

@@ -2,6 +2,7 @@
 // body. Angular Material is rethemed through its M3 system variables
 // (--mat-sys-*); our own styles use the --kc-* tokens below.
 
+@use '@angular/cdk';
 @use '@angular/material' as mat;
 @use './styles/cards';
 @use './styles/animations';
@@ -175,7 +176,8 @@ h2 {
   text-transform: uppercase;
 }
 
-h3 {
+h3,
+.kc-panel-heading {
   font-size: 1.15rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -191,6 +193,9 @@ a {
 a:hover {
   color: var(--kc-gold-bright);
 }
+
+// Adds .cdk-visually-hidden, for text that only screen readers should get.
+@include cdk.a11y-visually-hidden;
 
 // ── Shared decorative helpers ──────────────────────────────────────────────
 
@@ -247,7 +252,7 @@ a:hover {
     0 12px 30px -12px rgba(232, 200, 115, 0.6);
 }
 
-.kc-cta.mat-mdc-unelevated-button:hover:not(:disabled) {
+.kc-cta.mat-mdc-unelevated-button:hover:not(.mat-mdc-button-disabled) {
   filter: brightness(1.05);
 }
 

@@ -22,7 +22,7 @@
         [style.animation-delay.ms]="i * 30"
       >
         <app-card [card]="row.card" />
-        <div class="settings__fields">
+        <div class="settings__fields" role="group" [attr.aria-label]="row.rank">
           <mat-form-field appearance="outline">
             <mat-label>Title</mat-label>
             <input

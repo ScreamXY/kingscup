@@ -1,4 +1,6 @@
 <section class="game">
+  <p class="cdk-visually-hidden" role="status">{{ announcement() }}</p>
+
   @if (!store.running()) {
     <div class="game__seat kc-panel">
       <span class="kc-eyebrow">The table awaits</span>
@@ -8,7 +10,7 @@
         the cup.
       </p>
       <div class="game__start">
-        <button mat-flat-button class="kc-cta" data-testid="start-game" (click)="store.start()">
+        <button mat-flat-button class="kc-cta" data-testid="start-game" (click)="start()">
           Start game
         </button>
         <button
@@ -16,7 +18,7 @@
           class="kc-cta"
           data-testid="resume-game"
           [disabled]="!store.canResume"
-          (click)="store.resume()"
+          (click)="resume()"
         >
           Resume game
         </button>
@@ -30,7 +32,9 @@
         }
         <div class="game__actions">
           <button
+            #dealButton
             mat-flat-button
+            disabledInteractive
             class="kc-cta game__deal"
             data-testid="deal-card"
             [disabled]="store.gameEnd()"
@@ -39,7 +43,7 @@
             Draw a card
           </button>
           @if (store.gameEnd()) {
-            <button mat-stroked-button class="kc-cta" (click)="store.start()">Deal again</button>
+            <button mat-stroked-button class="kc-cta" (click)="start()">Deal again</button>
           }
         </div>
       </div>
@@ -100,7 +104,7 @@
         @if (store.gameEnd()) {
           <div class="game__over kc-panel" data-testid="game-over">
             <span class="game__over-crown" aria-hidden="true">♛</span>
-            <h3>The cup is claimed</h3>
+            <h2 class="kc-panel-heading">The cup is claimed</h2>
             <p>
               All four kings are out — whoever drew the last one drains the King's Cup. Bottoms up.
             </p>
@@ -108,7 +112,7 @@
         } @else if (currentRule(); as rule) {
           <div class="game__decree kc-panel">
             <span class="kc-eyebrow">The decree</span>
-            <h3 class="game__decree-title">{{ rule.title }}</h3>
+            <h2 class="game__decree-title">{{ rule.title }}</h2>
             <p class="game__decree-text">{{ rule.text }}</p>
           </div>
         }
@@ -117,7 +121,7 @@
 
     <section class="game__stats kc-panel">
       <div class="game__stats-head">
-        <h3>The tally</h3>
+        <h2 class="kc-panel-heading">The tally</h2>
         <span class="game__deck-label">{{ store.drawnCount() }} dealt</span>
       </div>
       <mat-progress-bar mode="determinate" aria-label="Cards dealt" [value]="store.progress()" />

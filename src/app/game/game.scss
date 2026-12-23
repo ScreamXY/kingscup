@@ -164,6 +164,7 @@
 .game__decree-title {
   margin: 0.25rem 0 0.6rem;
   font-size: 1.5rem;
+  letter-spacing: 0.12em;
   // Match the card's decree title: authored casing, and wrap rather than
   // overflow when a player writes a long title in Settings.
   text-transform: none;
@@ -189,7 +190,7 @@
   line-height: 1;
 }
 
-.game__over h3 {
+.game__over h2 {
   margin: 0.4rem 0 0.6rem;
   color: var(--kc-gold-bright);
 }
@@ -212,7 +213,7 @@
   margin-bottom: 0.85rem;
 }
 
-.game__stats-head h3 {
+.game__stats-head h2 {
   margin: 0;
 }
 

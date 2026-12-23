@@ -54,9 +54,13 @@
 }
 
 // ── Nav list ────────────────────────────────────────────────────────────────
+.shell__sidenav mat-nav-list {
+  padding-inline: 12px;
+}
+
 .shell__sidenav .mat-mdc-list-item {
   position: relative;
-  margin: 4px 12px;
+  margin: 4px 0;
   border-radius: 10px;
   font-family: var(--kc-display);
   letter-spacing: 0.1em;
@@ -72,6 +76,11 @@
   color: var(--kc-gold-bright);
 }
 
+.shell__sidenav .mat-mdc-list-item:focus-visible {
+  outline: 2px solid var(--kc-gold);
+  outline-offset: -2px;
+}
+
 // A gilded leading bar + warm wash marks the active route.
 .shell__sidenav .mat-mdc-list-item.mdc-list-item--activated {
   color: var(--kc-gold-bright);
@@ -84,6 +93,8 @@
   inset-block: 9px;
   inset-inline-start: 0;
   width: 3px;
+  // Material uses the same pseudo-element for its hover layer and hides it.
+  opacity: 1;
   border-radius: 3px;
   background: linear-gradient(180deg, var(--kc-gold-bright), var(--kc-gold-deep));
 }

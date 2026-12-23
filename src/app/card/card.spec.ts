@@ -28,11 +28,15 @@ describe('Card', () => {
     expect(card.rule()).toEqual(DEFAULT_RULES.king);
   });
 
-  it('flip() toggles the shown side and swaps the label to the rule title', () => {
-    const card = createCard('hearts_king').componentInstance;
-    card.flip();
-    expect(card.showingFace()).toBe(false);
-    expect(card.ariaLabel()).toBe(DEFAULT_RULES.king.title);
+  it('flip() toggles the shown side and lets the rule text name the button', () => {
+    const fixture = createCard('hearts_king');
+    fixture.componentInstance.flip();
+    fixture.detectChanges();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button');
+
+    expect(fixture.componentInstance.showingFace()).toBe(false);
+    expect(button?.hasAttribute('aria-label')).toBe(false);
+    expect(button?.textContent).toContain(DEFAULT_RULES.king.text);
   });
 
   it('encodes the card id in the face classes', () => {

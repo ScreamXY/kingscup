@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { CardId } from '../shared/card';
 import { DEFAULT_RULES } from '../shared/rule';
 import { GameStore } from '../stores/game-store';
 import { RulesStore } from '../stores/rules-store';
@@ -39,6 +40,27 @@ describe('Game', () => {
     rulesStore.setRule('queen', { title: 'Quizmaster', text: 'Ask away.' });
 
     expect(game.stats().at(-1)?.label).toBe('Quizmaster');
+  });
+
+  it('announces the drawn card with its rule, and the end of the game', () => {
+    const deck: CardId[] = [
+      'spades_two',
+      'spades_king',
+      'hearts_king',
+      'clubs_king',
+      'diamonds_king',
+    ];
+    localStorage.setItem('game', JSON.stringify({ deck, drawnCount: 1 }));
+    const game = TestBed.createComponent(Game).componentInstance;
+    expect(game.announcement()).toBe('');
+
+    game.resume();
+    expect(game.announcement()).toBe('Two of Spades. You. You drink two times.');
+
+    while (!game.store.gameEnd()) {
+      game.store.draw();
+    }
+    expect(game.announcement()).toBe('King of Diamonds. All four kings are out. The game is over.');
   });
 
   it('shows the start controls before a game is running', async () => {

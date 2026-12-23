@@ -39,8 +39,8 @@ The e2e tests in `e2e/` find elements by `data-testid`. Playwright starts its ow
   rules and helpers such as `rankOf` and `displayName`.
 - `src/app/stores` — `GameStore` and `RulesStore`: state as signals, saved to `localStorage`.
   Saved data is checked with type guards before use.
-- `src/app/card` — the flip card component (a native `<button>`). Set the `--card-zoom` CSS
-  custom property to scale it.
+- `src/app/card` — the flip card component (a native `<button>`, or a plain picture with
+  `[flippable]="false"`). Set the `--card-zoom` CSS custom property to scale it.
 - `src/app/{home,game,rules,settings,impressum,page-not-found}` — the lazy-loaded pages. The
   sidenav links and the toolbar title both come from the route config (through a custom
   `TitleStrategy`), so they always match the routes.

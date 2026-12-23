@@ -9,10 +9,10 @@ describe('Card', () => {
     TestBed.configureTestingModule({});
   });
 
-  function createCard(card: CardId, showFace = true): ComponentFixture<Card> {
+  function createCard(card: CardId, flippable = true): ComponentFixture<Card> {
     const fixture = TestBed.createComponent(Card);
     fixture.componentRef.setInput('card', card);
-    fixture.componentRef.setInput('showFace', showFace);
+    fixture.componentRef.setInput('flippable', flippable);
     fixture.detectChanges();
     return fixture;
   }
@@ -44,18 +44,16 @@ describe('Card', () => {
     expect(card.faceClasses()).toBe('card__face clubs_two');
   });
 
-  it('follows the showFace input for the displayed side', () => {
-    const fixture = createCard('hearts_king', true);
-    expect(fixture.componentInstance.showingFace()).toBe(true);
+  it('is a plain picture when it is not flippable', () => {
+    const el = createCard('hearts_king', false).nativeElement as HTMLElement;
 
-    // A parent changing showFace re-seeds the displayed side via linkedSignal.
-    fixture.componentRef.setInput('showFace', false);
-    fixture.detectChanges();
-    expect(fixture.componentInstance.showingFace()).toBe(false);
+    expect(el.querySelector('button')).toBeNull();
+    expect(el.querySelector('[role="img"]')?.getAttribute('aria-label')).toBe('King of Hearts');
+    expect(el.querySelector('.card__face')).not.toBeNull();
   });
 
   it('renders a native button whose aria-pressed reflects the side', () => {
-    const fixture = createCard('joker_black', true);
+    const fixture = createCard('joker_black');
     const button = (fixture.nativeElement as HTMLElement).querySelector(
       '[data-testid="card-joker_black"]',
     );
@@ -65,7 +63,7 @@ describe('Card', () => {
   });
 
   it('flips when its element is clicked', () => {
-    const fixture = createCard('joker_black', true);
+    const fixture = createCard('joker_black');
     const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
       '[data-testid="card-joker_black"]',
     );

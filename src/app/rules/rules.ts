@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Card } from '../card/card';
-import { RULE_CARDS } from '../shared/card';
+import { RulesStore } from '../stores/rules-store';
 
 @Component({
   selector: 'app-rules',
-  imports: [Card],
+  imports: [Card, RouterLink],
   templateUrl: './rules.html',
   styleUrl: './rules.scss',
 })
 export class Rules {
-  public readonly ruleCards = RULE_CARDS;
+  public readonly ruleCards = inject(RulesStore).ruleCards;
 }

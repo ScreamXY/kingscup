@@ -2,14 +2,22 @@
   <div class="rules__intro">
     <span class="kc-eyebrow">The house rules</span>
     <h2>Every card, every command</h2>
-    <p class="rules__lede">Tap any card to flip between its face and the rule it proclaims.</p>
+    <p class="rules__lede">
+      Draw one of these cards and its rule applies. You can change every rule in the
+      <a routerLink="/settings">settings</a>.
+    </p>
   </div>
 
   <div class="rules__grid">
-    @for (entry of ruleCards; track entry.rank; let i = $index) {
+    @for (entry of ruleCards(); track entry.rank; let i = $index) {
       <div class="rules__row kc-panel" animate.enter="fade-in" [style.animation-delay.ms]="i * 40">
-        <app-card [card]="entry.card" />
-        <app-card [card]="entry.card" [showFace]="false" />
+        <app-card [card]="entry.card" [flippable]="false" />
+        <div class="rules__rule">
+          @if (entry.rule.title.trim()) {
+            <h3 class="rules__title">{{ entry.rule.title }}</h3>
+          }
+          <p class="rules__text" data-testid="rule-text">{{ entry.rule.text }}</p>
+        </div>
       </div>
     }
   </div>

@@ -9,23 +9,58 @@
   color: var(--kc-ink-dim);
 }
 
+.rules__lede a:focus-visible {
+  outline: 3px solid var(--kc-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .rules__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   gap: 1.5rem;
 }
 
 // Extends the shared .kc-panel with layout and a slightly lighter felt wash.
 .rules__row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  gap: 1.25rem;
   align-items: flex-start;
-  justify-content: center;
-  padding: 1.25rem 1rem;
+  padding: 1.25rem;
   background: linear-gradient(180deg, rgba(33, 75, 50, 0.4), rgba(10, 32, 22, 0.55));
 }
 
 .rules__row app-card {
   --card-zoom: 0.6;
+  flex-shrink: 0;
+}
+
+// House rules can hold very long words, so break them instead of overflowing.
+.rules__rule {
+  overflow-wrap: anywhere;
+}
+
+// The same look as the decree on the game page.
+.rules__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--kc-gold-bright);
+}
+
+.rules__text {
+  margin: 0;
+}
+
+// Phones: a smaller card leaves more room for the rule.
+@media (max-width: 480px) {
+  .rules__row {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .rules__row app-card {
+    --card-zoom: 0.4;
+  }
 }

@@ -1,5 +1,5 @@
-import { Injectable, effect, signal } from '@angular/core';
-import { CardId, RANKS, RuleRank, rankOf } from '../shared/card';
+import { Injectable, computed, effect, signal } from '@angular/core';
+import { CardId, RANKS, RULE_CARDS, RuleRank, rankOf } from '../shared/card';
 import { DEFAULT_RULES, Rule, RuleSet } from '../shared/rule';
 
 const STORAGE_KEY = 'rules';
@@ -19,6 +19,11 @@ function isRule(value: unknown): value is Rule {
 @Injectable({ providedIn: 'root' })
 export class RulesStore {
   private readonly rules = signal<RuleSet>(this.load());
+
+  /** Every rank in display order, with a card that shows it and its current rule. */
+  public readonly ruleCards = computed(() =>
+    RULE_CARDS.map((entry) => ({ ...entry, rule: this.rules()[entry.rank] })),
+  );
 
   constructor() {
     effect(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(this.rules())));

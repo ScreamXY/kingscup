@@ -1,16 +1,22 @@
-<button
-  type="button"
-  class="card"
-  [attr.data-testid]="'card-' + card()"
-  [attr.aria-label]="ariaLabel()"
-  [attr.aria-pressed]="!showingFace()"
-  (click)="flip()"
->
-  <div class="card__inner" [class.card__inner--flipped]="!showingFace()">
-    <div [class]="faceClasses()"></div>
-    <div class="card__back">
-      <h2 class="card__title">{{ rule().title }}</h2>
-      <p class="card__text">{{ rule().text }}</p>
+@if (flippable()) {
+  <button
+    type="button"
+    class="card"
+    [attr.data-testid]="'card-' + card()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-pressed]="!showingFace()"
+    (click)="flip()"
+  >
+    <div class="card__inner" [class.card__inner--flipped]="!showingFace()">
+      <div [class]="faceClasses()"></div>
+      <div class="card__back">
+        <h2 class="card__title">{{ rule().title }}</h2>
+        <p class="card__text">{{ rule().text }}</p>
+      </div>
     </div>
+  </button>
+} @else {
+  <div class="card" role="img" [attr.aria-label]="name()">
+    <div [class]="faceClasses()"></div>
   </div>
-</button>
+}
